@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>4 Colores</title>
+</head>
+<body>
+  <div id="blue" style="width:200px; height:200px; background-color:blue;"></div>
+  <div id="red" style="width:200px; height:200px; background-color:red;"></div>
+  <div id="green" style="width:200px; height:200px; background-color:green;"></div>
+  <div id="yellow" style="width:200px; height:200px; background-color:yellow;"></div>
+
+  <div id="key" style="width:200px; height:200px; background-color:white; border:1px solid black;"></div>
+
+  <script>
+    // Cambiar divs a negro al hacer clic
+    const divs = document.querySelectorAll("div");
+    divs.forEach(div => {
+      div.addEventListener("click", function() {
+        div.style.backgroundColor = "black";
+      });
+    });
+
+    // Variable global para color
+    let colorGlobal = "";
+
+    document.addEventListener("keydown", function(event) {
+      if (event.key === "a") {
+        colorGlobal = "pink";
+        document.getElementById("key").style.backgroundColor = colorGlobal;
+      } else if (event.key === "s") {
+        colorGlobal = "orange";
+        document.getElementById("key").style.backgroundColor = colorGlobal;
+      } else if (event.key === "d") {
+        colorGlobal = "skyblue";
+        document.getElementById("key").style.backgroundColor = colorGlobal;
+      } else if (event.key === "q") {
+        crearDiv("purple");
+      } else if (event.key === "w") {
+        crearDiv("gray");
+      } else if (event.key === "e") {
+        crearDiv("brown");
+      }
+    });
+
+    function crearDiv(color) {
+      const nuevoDiv = document.createElement("div");
+      nuevoDiv.style.width = "200px";
+      nuevoDiv.style.height = "200px";
+      nuevoDiv.style.backgroundColor = color;
+      nuevoDiv.style.border = "1px solid black";
+      document.body.appendChild(nuevoDiv);
+    }
+  </script>
+</body>
+
+</html>
